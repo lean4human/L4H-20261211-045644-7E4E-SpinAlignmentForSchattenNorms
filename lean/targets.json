@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045644-7E4E-SpinAlignmentForSchattenNorms",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Given the family of states below, write the alignment operator as\n\n$$\nA(\\rho)=\\sum_{I\\subseteq[n]}\\mu_I\\,\\rho_I\\otimes Q^{\\otimes I^c}.\n$$\n\nEach factor acts on its designated tensor positions. Set $P=|q_1\\rangle\\langle q_1|$ and define the aligned tuple by $\\rho_I^\\star=P^{\\otimes I}$ for every $I\\subseteq[n]$.\n\nFor every choice of the data below and every real $1\\le p<\\infty$, does\n$$\n\\|A(\\rho)\\|_p\\le \\|A(\\rho^\\star)\\|_p,\\qquad\n\\|X\\|_p=\\bigl(\\operatorname{tr}|X|^p\\bigr)^{1/p},\n\\qquad |X|=(X^*X)^{1/2}\n$$\nhold?",
+          "title": "Spin alignment for all finite Schatten orders",
+          "value": "Decide whether the same aligned choice maximizes every finite Schatten norm of this constrained mixture. The extension would imply the original spin alignment conjecture for von Neumann entropy."
+        },
+        "zh": {
+          "statement": "对下述状态族，记对齐算子为\n\n$$\nA(\\rho)=\\sum_{I\\subseteq[n]}\\mu_I\\,\\rho_I\\otimes Q^{\\otimes I^c}.\n$$\n\n各因子作用在各自指定的张量位置。令 $P=|q_1\\rangle\\langle q_1|$，并对每个 $I\\subseteq[n]$ 取 $\\rho_I^\\star=P^{\\otimes I}$，得到对齐态元组。\n\n对下述数据的任意取法和每个实数 $1\\le p<\\infty$，是否都有\n$$\n\\|A(\\rho)\\|_p\\le \\|A(\\rho^\\star)\\|_p,\\qquad\n\\|X\\|_p=\\bigl(\\operatorname{tr}|X|^p\\bigr)^{1/p},\n\\qquad |X|=(X^*X)^{1/2}\n$$\n？",
+          "title": "所有有限阶 Schatten 范数的自旋对齐问题",
+          "value": "判断同一对齐态元组是否使受约束混合态的每个有限阶 Schatten 范数都达到最大。任意阶数的推广会推出原始的冯·诺依曼熵自旋对齐猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad A. Alhejji",
+          "Emanuel Knill"
+        ],
+        "locator": "Page twenty-three, paragraph after Theorem Four dot Seven. Definition Three dot One and the following discussion on pages twelve and thirteen define the alignment operators.",
+        "path": "README.md",
+        "prior_credit": "Alhejji and Knill proved the positive-integer orders and raised the extension to arbitrary Schatten orders. They credit Felix Leditzky, Debbie Leung, Vikesh Siddhu, Graeme Smith, and John A. Smolin with the original conjecture for von Neumann entropy.",
+        "revision": "53f83a051a1a776f7517ba81318cd4fe4306c1dd",
+        "sha256": "ca0ed11bc4368950fcb552ca11f1c081a65a9d6de72b2e6aa397bf42a529db19"
+      },
+      "state": "preparing",
+      "target_digest": "1b7fdccdf8f9740eff90b0c9cb3defae2215c82541643d776f245b64c7759cdd"
+    }
+  }
 }
