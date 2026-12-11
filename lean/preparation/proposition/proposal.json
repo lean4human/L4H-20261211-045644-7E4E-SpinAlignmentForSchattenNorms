@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a positive integer, let $n$ be a nonnegative integer, and set $[n]=\\{1,\\ldots,n\\}$.",
+      "id": "dimensions",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d n : ℕ), 0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q$ be a density operator on $\\mathbb C^d$ and let $q_1$ be any unit eigenvector for the largest eigenvalue of $Q$. A density operator is positive semidefinite with trace one.",
+      "id": "reference-state",
+      "lean_fragment": "    ∀ (Q : Matrix (Fin d) (Fin d) ℂ) (q : Fin d → ℂ) (t : ℝ),\n      Q.PosSemidef →\n      Q.trace = 1 →\n      (∑ i : Fin d, Complex.normSq (q i)) = 1 →\n      Q.mulVec q = (fun i => (t : ℂ) * q i) →\n      ((t : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ) - Q).PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(\\mu_I)_{I\\subseteq[n]}$ be any probability distribution on the subsets of $[n]$. For each $I$, choose an arbitrary density operator $\\rho_I$ on the tensor factors indexed by $I$, whose joint space is $\\bigotimes_{i\\in I}\\mathbb C^d$. The complement $I^c$ is taken in $[n]$. An empty tensor product acts on the one-dimensional space $\\mathbb C$. The same $Q$, $q_1$ and weights are fixed throughout the comparison.",
+      "id": "weights-and-free-states",
+      "lean_fragment": "    ∀ (μ : Finset (Fin n) → ℝ)\n      (ρ : (I : Finset (Fin n)) → Matrix (↥I → Fin d) (↥I → Fin d) ℂ),\n      (∀ I, 0 ≤ μ I) →\n      (∑ I, μ I) = 1 →\n      (∀ I, (ρ I).PosSemidef ∧ (ρ I).trace = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given the family of states below, write the alignment operator as\n\n$$\nA(\\rho)=\\sum_{I\\subseteq[n]}\\mu_I\\,\\rho_I\\otimes Q^{\\otimes I^c}.\n$$\n\nEach factor acts on its designated tensor positions.",
+      "id": "positioned-mixture",
+      "lean_fragment": "      let embed (I : Finset (Fin n)) (R : Matrix (↥I → Fin d) (↥I → Fin d) ℂ) :\n          Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n        fun x y => R (fun i => x i.val) (fun i => y i.val) *\n          ∏ j ∈ Iᶜ, Q (x j) (y j)\n      let aligned (I : Finset (Fin n)) : Matrix (↥I → Fin d) (↥I → Fin d) ℂ :=\n        fun x y => ∏ i : ↥I, q (x i) * star (q (y i))\n      let mixture (states : (I : Finset (Fin n)) → Matrix (↥I → Fin d) (↥I → Fin d) ℂ) :\n          Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n        ∑ I, (μ I : ℂ) • embed I (states I)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $P=|q_1\\rangle\\langle q_1|$ and define the aligned tuple by $\\rho_I^\\star=P^{\\otimes I}$ for every $I\\subseteq[n]$.",
+      "id": "aligned-tuple",
+      "lean_fragment": "      let aligned (I : Finset (Fin n)) : Matrix (↥I → Fin d) (↥I → Fin d) ℂ :=\n        fun x y => ∏ i : ↥I, q (x i) * star (q (y i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|X\\|_p=\\bigl(\\operatorname{tr}|X|^p\\bigr)^{1/p},\n\\qquad |X|=(X^*X)^{1/2}",
+      "id": "schatten-norm",
+      "lean_fragment": "      let schatten (A : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ) (p : ℝ) : ℝ :=\n        Real.rpow (Matrix.trace (CFC.rpow (Aᴴ * A) (p / 2))).re (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every choice of the data below and every real $1\\le p<\\infty$, does\n$$\n\\|A(\\rho)\\|_p\\le \\|A(\\rho^\\star)\\|_p,\\qquad\n\\|X\\|_p=\\bigl(\\operatorname{tr}|X|^p\\bigr)^{1/p},\n\\qquad |X|=(X^*X)^{1/2}\n$$\nhold?",
+      "id": "comparison",
+      "lean_fragment": "      ∀ p : ℝ, 1 ≤ p → schatten (mixture ρ) p ≤ schatten (mixture aligned) p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-53f83a051a1a776f7517ba81318cd4fe4306c1dd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether tensoring projectors onto the same maximal eigenvector at the free sites maximizes every finite real Schatten norm of order at least one, for all common reference density operators and probability distributions on site subsets.",
+      "credit": "Mohammad A. Alhejji and Emanuel Knill proved the positive integer orders and raised the arbitrary order extension. They credit Felix Leditzky, Debbie Leung, Vikesh Siddhu, Graeme Smith, and John A. Smolin with the original von Neumann entropy spin alignment conjecture.",
+      "motivation": "Spin alignment asks which free states make a constrained quantum mixture most concentrated. The authors note that simultaneous maximization of all finite Schatten norms would imply their predecessors’ conjectured minimization of von Neumann entropy.",
+      "statement": "Given the family of states below, write the alignment operator as\n\n$$\nA(\\rho)=\\sum_{I\\subseteq[n]}\\mu_I\\,\\rho_I\\otimes Q^{\\otimes I^c}.\n$$\n\nEach factor acts on its designated tensor positions. Set $P=|q_1\\rangle\\langle q_1|$ and define the aligned tuple by $\\rho_I^\\star=P^{\\otimes I}$ for every $I\\subseteq[n]$.\n\nFor every choice of the data below and every real $1\\le p<\\infty$, does\n$$\n\\|A(\\rho)\\|_p\\le \\|A(\\rho^\\star)\\|_p,\\qquad\n\\|X\\|_p=\\bigl(\\operatorname{tr}|X|^p\\bigr)^{1/p},\n\\qquad |X|=(X^*X)^{1/2}\n$$\nhold?",
+      "title": "Spin alignment for all finite Schatten orders"
+    },
+    "zh": {
+      "contribution": "冻结命题询问，对任意共同参考密度算子及任意张量位置子集上的概率分布，在各自由位置使用同一最大特征向量的秩一投影，是否使每个不小于一的有限实数阶 Schatten 范数都达到最大。",
+      "credit": "Mohammad A. Alhejji 和 Emanuel Knill 证明了正整数阶的结论，并提出任意阶的推广。他们将原始的冯·诺依曼熵自旋对齐猜想归于 Felix Leditzky、Debbie Leung、Vikesh Siddhu、Graeme Smith 和 John A. Smolin。",
+      "motivation": "自旋对齐问题研究如何选择各项的自由量子态，使受约束的混合态具有最大的谱集中度。论文指出，若同一对齐选择使所有有限阶 Schatten 范数最大，便可推出原始猜想中的冯·诺依曼熵最小化。",
+      "statement": "对下述状态族，记对齐算子为\n\n$$\nA(\\rho)=\\sum_{I\\subseteq[n]}\\mu_I\\,\\rho_I\\otimes Q^{\\otimes I^c}.\n$$\n\n各因子作用在各自指定的张量位置。令 $P=|q_1\\rangle\\langle q_1|$，并对每个 $I\\subseteq[n]$ 取 $\\rho_I^\\star=P^{\\otimes I}$，得到对齐态元组。\n\n对下述数据的任意取法和每个实数 $1\\le p<\\infty$，是否都有\n$$\n\\|A(\\rho)\\|_p\\le \\|A(\\rho^\\star)\\|_p,\\qquad\n\\|X\\|_p=\\bigl(\\operatorname{tr}|X|^p\\bigr)^{1/p},\n\\qquad |X|=(X^*X)^{1/2}\n$$\n？",
+      "title": "所有有限阶 Schatten 范数的自旋对齐问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045644-7E4E-SpinAlignmentForSchattenNorms",
+  "review_scope": {
+    "boundary_cases": "The empty tensor product uses the one-dimensional tensor unit. Zero weights are allowed, and the trace norm gives equality at order one.",
+    "correspondence": {
+      "conclusion": "At every finite real order at least one, the arbitrary free-state mixture has Schatten norm at most that of the aligned mixture.",
+      "correspondence": "Index assignments encode the finite tensor bases. Entrywise products place reference factors in the complement and complex conjugates form the rank-one projectors.",
+      "definitions": "Positioned tensors, subset weights and maximal-eigenvector projectors define the mixtures. Equation Two dot Ten defines the Schatten norm using the matrix absolute value.",
+      "hypotheses": "The local dimension is positive and the site count finite. The reference and free states are positive semidefinite with unit trace, and nonnegative subset weights sum to one.",
+      "reviewer": "site-review-wUIFNfQZAAunCSBIRSUv9zNfGqzTw3FR4WW5nxycEh8",
+      "scope": "This is the finite real Schatten extension on page twenty-three. The paper also states a majorization conjecture and a proposed implication from ordered-product traces.",
+      "source_statement": "The paragraph following Theorem Four dot Seven on page twenty-three raises the arbitrary order extension of Equation Four dot Sixteen for the alignment operators defined on pages twelve and thirteen."
+    },
+    "dependencies": "The target uses Mathlib matrix operations, positive semidefiniteness, continuous functional calculus and real powers. The paper supplies the definitions and the positive integer antecedent.",
+    "domains": "The ambient space is a finite complex tensor product. The weights are real on the power set and the Schatten order is a real number at least one.",
+    "nonvacuity": "A reference basis projector, a unit vector spanning its range, its tensor powers and any subset probability point measure give admissible data in every positive local dimension.",
+    "preparer": "site-publication-53f83a051a1a776f7517ba81318cd4fe4306c1dd",
+    "reviewer": "site-review-wUIFNfQZAAunCSBIRSUv9zNfGqzTw3FR4WW5nxycEh8",
+    "source_sha256": "ca0ed11bc4368950fcb552ca11f1c081a65a9d6de72b2e6aa397bf42a529db19",
+    "target_digest": "1b7fdccdf8f9740eff90b0c9cb3defae2215c82541643d776f245b64c7759cdd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad A. Alhejji",
+      "Emanuel Knill"
+    ],
+    "locator": "Page twenty-three, paragraph after Theorem Four dot Seven. Definition Three dot One and the following discussion on pages twelve and thirteen define the alignment operators.",
+    "path": "README.md",
+    "prior_credit": "Alhejji and Knill proved the positive-integer orders and raised the extension to arbitrary Schatten orders. They credit Felix Leditzky, Debbie Leung, Vikesh Siddhu, Graeme Smith, and John A. Smolin with the original conjecture for von Neumann entropy.",
+    "revision": "53f83a051a1a776f7517ba81318cd4fe4306c1dd",
+    "sha256": "ca0ed11bc4368950fcb552ca11f1c081a65a9d6de72b2e6aa397bf42a529db19"
+  },
+  "source_digest": "ca0ed11bc4368950fcb552ca11f1c081a65a9d6de72b2e6aa397bf42a529db19",
+  "sources": {
+    "README.md": {
+      "sha256": "ca0ed11bc4368950fcb552ca11f1c081a65a9d6de72b2e6aa397bf42a529db19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d n : ℕ), 0 < d →\n    ∀ (Q : Matrix (Fin d) (Fin d) ℂ) (q : Fin d → ℂ) (t : ℝ),\n      Q.PosSemidef →\n      Q.trace = 1 →\n      (∑ i : Fin d, Complex.normSq (q i)) = 1 →\n      Q.mulVec q = (fun i => (t : ℂ) * q i) →\n      ((t : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ) - Q).PosSemidef →\n    ∀ (μ : Finset (Fin n) → ℝ)\n      (ρ : (I : Finset (Fin n)) → Matrix (↥I → Fin d) (↥I → Fin d) ℂ),\n      (∀ I, 0 ≤ μ I) →\n      (∑ I, μ I) = 1 →\n      (∀ I, (ρ I).PosSemidef ∧ (ρ I).trace = 1) →\n      let embed (I : Finset (Fin n)) (R : Matrix (↥I → Fin d) (↥I → Fin d) ℂ) :\n          Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n        fun x y => R (fun i => x i.val) (fun i => y i.val) *\n          ∏ j ∈ Iᶜ, Q (x j) (y j)\n      let aligned (I : Finset (Fin n)) : Matrix (↥I → Fin d) (↥I → Fin d) ℂ :=\n        fun x y => ∏ i : ↥I, q (x i) * star (q (y i))\n      let mixture (states : (I : Finset (Fin n)) → Matrix (↥I → Fin d) (↥I → Fin d) ℂ) :\n          Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=\n        ∑ I, (μ I : ℂ) • embed I (states I)\n      let schatten (A : Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ) (p : ℝ) : ℝ :=\n        Real.rpow (Matrix.trace (CFC.rpow (Aᴴ * A) (p / 2))).re (1 / p)\n      ∀ p : ℝ, 1 ≤ p → schatten (mixture ρ) p ≤ schatten (mixture aligned) p\n",
+    "state": "preparing",
+    "target_digest": "1b7fdccdf8f9740eff90b0c9cb3defae2215c82541643d776f245b64c7759cdd"
+  },
+  "target_id": "proposition"
+}
