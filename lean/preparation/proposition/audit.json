@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A space with zero sites has one basis tensor. A local dimension of one also gives a one-dimensional ambient space.",
+      "clause": "dimensions",
+      "conclusion": "Both mixtures act on the same space, indexed in Lean by the assignments of local basis labels to all sites.",
+      "definitions": "Fin n relabels the source sites from one-based to zero-based indices. Fin d indexes a basis of the complex local space.",
+      "dependencies": "Finite matrix and function indexing supplies the ambient tensor space from Definition Three dot One.",
+      "hypotheses": "The local dimension is positive. The number of tensor factors ranges over all natural numbers.",
+      "nonvacuity": "A first local basis vector exists in every admitted dimension. Its projector and tensor powers provide valid states.",
+      "quantifiers": "Both finite size parameters are arbitrary and the same local dimension is used at every tensor site.",
+      "scope_and_credit": "The dimension and site conventions come from Alhejji and Knill on pages seven and twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated largest eigenvalues are permitted. In dimension one the reference and its largest eigenvalue both equal one in scalar coordinates.",
+      "clause": "reference-state",
+      "conclusion": "The projector built from the specified vector therefore belongs to a maximal eigenvector as required by the aligned choice.",
+      "definitions": "The matrix-vector equation identifies the real scalar as an eigenvalue and the positive semidefinite upper bound makes it the largest.",
+      "dependencies": "For a Hermitian matrix the positive semidefinite upper bound by a scalar identity is equivalent to that scalar bounding every eigenvalue.",
+      "hypotheses": "Positive semidefiniteness and unit trace give a density matrix. The sum of squared moduli equals one and ensures a nonzero eigenvector.",
+      "nonvacuity": "Every reference density matrix in positive finite dimension has a unit largest eigenvector by the Hermitian spectral theorem.",
+      "quantifiers": "The comparison ranges over every reference state and every unit vector in its largest eigenspace, shared by all summands.",
+      "scope_and_credit": "The reference state and its fixed maximal eigenvector are the choices described on pages twelve and thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights and empty subsets are allowed. The tensor unit has one basis element and its only density matrix has sole entry one.",
+      "clause": "weights-and-free-states",
+      "conclusion": "Both mixtures use the same weights. The arbitrary joint state on each subset permits entanglement within that subset.",
+      "definitions": "Functions from each subset to the local basis label the basis of its joint tensor space. All finite subsets are included in the sum of weights.",
+      "dependencies": "Definition Three dot One supplies the power-set distribution and unrestricted states. Lemma Three dot Two allows a pure-state reduction in maximizing the convex objective.",
+      "hypotheses": "Every weight is real and nonnegative and the sum is one. Each free state is positive semidefinite with trace one.",
+      "nonvacuity": "Unit mass on the empty subset and tensor powers of a local basis projector furnish admissible data for every positive local dimension.",
+      "quantifiers": "The weights range over all probability distributions on the power set and the free states over all density matrix families on their respective subsets.",
+      "scope_and_credit": "The unrestricted family of density states is part of Alhejji and Knill’s alignment operator definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the full subset the reference product is one. For the empty subset the free-state entry is one and only reference factors remain.",
+      "clause": "positioned-mixture",
+      "conclusion": "The weighted matrix sum gives the alignment operator on the complete tensor product in the original tensor positions.",
+      "definitions": "A matrix entry restricts both basis assignments to the designated subset and multiplies the free-state entry by the reference entries over the complement.",
+      "dependencies": "The entrywise rule for tensor products and the site labels implement the placement convention explained on page twelve.",
+      "hypotheses": "All complement factors use the common reference density matrix. Real probabilities act as their corresponding complex scalars.",
+      "nonvacuity": "Point measures give a single embedded state and valid weights may also have several subsets in their support.",
+      "quantifiers": "The mixture sum traverses every subset, using one probability distribution throughout the comparison.",
+      "scope_and_credit": "This is the common-reference mixture in Equation Three dot One and on both sides of Equation Four dot Sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset gives an empty product of one. A repeated largest eigenvalue allows every unit vector in its eigenspace.",
+      "clause": "aligned-tuple",
+      "conclusion": "Substituting this tuple into the same mixture gives the aligned operator on the right-hand side.",
+      "definitions": "The rank-one projector entry is the row coordinate times the conjugate of the column coordinate. The product over the subset gives its tensor power.",
+      "dependencies": "Complex conjugation is the star on entries. Multiplication over the site subtype gives the matrix entries of a tensor power.",
+      "hypotheses": "Unit normalization makes the outer product an orthogonal projector of trace one, and the spectral hypothesis selects a maximal eigenvector.",
+      "nonvacuity": "The aligned tuple itself is admissible and gives equality when used as the free tuple in the comparison.",
+      "quantifiers": "One fixed unit largest eigenvector specifies all the aligned free-state matrices simultaneously.",
+      "scope_and_credit": "The aligned tuple is described after Definition Three dot One and used on the right of Equation Four dot Sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order bound excludes a zero denominator. A singular matrix is allowed because the Gram exponent is strictly positive.",
+      "clause": "schatten-norm",
+      "conclusion": "The final positive reciprocal-order root gives the Schatten norm in Equation Two dot Ten.",
+      "definitions": "The absolute value is the positive square root of the Gram matrix. Its norm-order power equals the Gram matrix raised to half that order.",
+      "dependencies": "Mathlib supplies matrix operations, real powers and continuous functional calculus. The spectral formula identifies their intended combination with the paper’s trace formula.",
+      "hypotheses": "The Gram matrix is positive semidefinite. The trace of its positive real power is real and nonnegative, so taking its real part preserves its value.",
+      "nonvacuity": "On a one-dimensional identity the Gram power and the outer root both return one for every admitted order.",
+      "quantifiers": "The same arbitrary finite real order at least one is used in the norm formula on both sides.",
+      "scope_and_credit": "The norm and its finite real domain follow Equation Two dot Ten and the absolute value definition on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one gives equality by unit trace. Positive integers and nonintegers are included, with the exponent ranging over real numbers.",
+      "clause": "comparison",
+      "conclusion": "The arbitrary-state norm is at most the aligned-state norm, in the maximization direction of Equation Four dot Sixteen.",
+      "definitions": "The left side is formed from the arbitrary state tuple and the right from the fixed maximal-eigenvector projectors.",
+      "dependencies": "Theorem Four dot Seven establishes the positive integer orders. The next paragraph raises the extension to arbitrary orders.",
+      "hypotheses": "The same tensor dimensions, reference, probabilities and order are used on both sides under the preceding hypotheses.",
+      "nonvacuity": "Positive local dimension supplies admissible reference and free states. The order three halves is included in the quantified range.",
+      "quantifiers": "For each admitted choice of sizes, reference, weights and free tuple, the comparison is asserted at every finite real order at least one.",
+      "scope_and_credit": "Alhejji and Knill raised this extension and identify the original von Neumann entropy conjecture of Leditzky and coauthors as a consequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e32036d2019453981c61d2a406c5f9a478917cf571ae0e093bdbc43f2b3a867f",
+  "repository": "lean4human/L4H-20261211-045644-7E4E-SpinAlignmentForSchattenNorms",
+  "reviewer_operation": "site-review-wUIFNfQZAAunCSBIRSUv9zNfGqzTw3FR4WW5nxycEh8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition Three dot One and the following paragraphs on pages twelve and thirteen fix the full tensor family and aligned tuple. Equation Two dot Ten defines the finite real Schatten orders. Equation Four dot Sixteen fixes the inequality direction and the subsequent paragraph on page twenty-three raises the arbitrary order extension. Together they account for all quantified data, tensor positions, density and spectral conditions, and the norm comparison in the frozen manuscript and target. The zero-site convention adds only equality on the tensor unit. Section Six states the ordered-word trace implication as a separate possible route, and the original entropy conjecture is a consequence discussed by the authors.",
+  "source_digest": "ca0ed11bc4368950fcb552ca11f1c081a65a9d6de72b2e6aa397bf42a529db19",
+  "target_id": "proposition"
+}

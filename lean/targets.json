@@ -24,6 +24,30 @@
           "value": "判断同一对齐态元组是否使受约束混合态的每个有限阶 Schatten 范数都达到最大。任意阶数的推广会推出原始的冯·诺依曼熵自旋对齐猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty tensor product uses the one-dimensional tensor unit. Zero weights are allowed, and the trace norm gives equality at order one.",
+        "correspondence": {
+          "conclusion": "At every finite real order at least one, the arbitrary free-state mixture has Schatten norm at most that of the aligned mixture.",
+          "correspondence": "Index assignments encode the finite tensor bases. Entrywise products place reference factors in the complement and complex conjugates form the rank-one projectors.",
+          "definitions": "Positioned tensors, subset weights and maximal-eigenvector projectors define the mixtures. Equation Two dot Ten defines the Schatten norm using the matrix absolute value.",
+          "hypotheses": "The local dimension is positive and the site count finite. The reference and free states are positive semidefinite with unit trace, and nonnegative subset weights sum to one.",
+          "reviewer": "site-review-wUIFNfQZAAunCSBIRSUv9zNfGqzTw3FR4WW5nxycEh8",
+          "scope": "This is the finite real Schatten extension on page twenty-three. The paper also states a majorization conjecture and a proposed implication from ordered-product traces.",
+          "source_statement": "The paragraph following Theorem Four dot Seven on page twenty-three raises the arbitrary order extension of Equation Four dot Sixteen for the alignment operators defined on pages twelve and thirteen."
+        },
+        "dependencies": "The target uses Mathlib matrix operations, positive semidefiniteness, continuous functional calculus and real powers. The paper supplies the definitions and the positive integer antecedent.",
+        "domains": "The ambient space is a finite complex tensor product. The weights are real on the power set and the Schatten order is a real number at least one.",
+        "evidence": {
+          "audit_sha256": "d21dfe88761da68d244eae2b1e45b53f8f2fa90b74630ce07eb45bf25da1eee5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e32036d2019453981c61d2a406c5f9a478917cf571ae0e093bdbc43f2b3a867f"
+        },
+        "nonvacuity": "A reference basis projector, a unit vector spanning its range, its tensor powers and any subset probability point measure give admissible data in every positive local dimension.",
+        "preparer": "site-publication-53f83a051a1a776f7517ba81318cd4fe4306c1dd",
+        "reviewer": "site-review-wUIFNfQZAAunCSBIRSUv9zNfGqzTw3FR4WW5nxycEh8",
+        "source_sha256": "ca0ed11bc4368950fcb552ca11f1c081a65a9d6de72b2e6aa397bf42a529db19",
+        "target_digest": "1b7fdccdf8f9740eff90b0c9cb3defae2215c82541643d776f245b64c7759cdd"
+      },
       "source": {
         "authors": [
           "Mohammad A. Alhejji",
@@ -35,7 +59,7 @@
         "revision": "53f83a051a1a776f7517ba81318cd4fe4306c1dd",
         "sha256": "ca0ed11bc4368950fcb552ca11f1c081a65a9d6de72b2e6aa397bf42a529db19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b7fdccdf8f9740eff90b0c9cb3defae2215c82541643d776f245b64c7759cdd"
     }
   }
